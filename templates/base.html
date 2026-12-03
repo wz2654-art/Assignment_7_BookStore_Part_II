@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Chapter & Compass{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='css/main.css') }}"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="{{ url_for('home') }}">Chapter <span>&</span> Compass<small>YOUR NEXT CHAPTER STARTS HERE</small></a>
+<form class="search" action="{{ url_for('search') }}" method="post"><label for="search">Find a book</label><div><input id="search" name="search" placeholder="Search by title…" value="{{ term|default('',true) }}" required><button>Search</button></div></form></header>
+<nav aria-label="Categories"><a href="{{ url_for('home') }}">Home</a>{% for c in categories %}<a href="{{ url_for('category',categoryId=c.categoryId) }}" {% if selected is defined and selected and selected.categoryId==c.categoryId %}aria-current="page"{% endif %}>{{ c.categoryName }}</a>{% endfor %}</nav>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer>Chapter & Compass <span>A small collection. A world of possibilities.</span></footer></body></html>

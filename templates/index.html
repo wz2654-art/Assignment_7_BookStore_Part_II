@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<section class="hero"><p class="eyebrow">THE CURATED BOOKSHELF</p><h1>Find your next<br><em>great escape.</em></h1><p>From imagined worlds to fresh perspectives.<br>Explore a collection worth getting lost in.</p><a class="button" href="#shelves">Explore the shelves ↓</a><div class="hero-mark" aria-hidden="true">C<span>&</span>C</div></section>
+<section id="shelves"><div class="section-title"><h2>Choose a direction</h2><p>{{ categories|length }} shelves · {{ categories|sum(attribute='bookCount') }} books</p></div>
+<div class="categories">{% for c in categories %}<a class="category-card" href="{{ url_for('category',categoryId=c.categoryId) }}"><span class="number">0{{ loop.index }}</span><h3>{{ c.categoryName }}</h3><span>{{ c.bookCount }} books <b aria-hidden="true">↗</b></span></a>{% endfor %}</div></section>
+{% endblock %}
